@@ -1,0 +1,68 @@
+private void doInOrder(BstNode root) {
+    if (root == null) {
+        return;
+    }
+    doInOrder(root.getLeft());
+    System.out.print(root.getData() + " ");
+    doInOrder(root.getRight());
+}
+
+
+
+
+
+private void doPreOrder(BstNode root) {
+    if (root == null) {
+        return;
+    }
+    System.out.print(root.getData() + " ");
+    doPreOrder(root.getLeft());
+    doPreOrder(root.getRight());
+}
+
+
+
+
+public Integer findHeight() {
+    return heightHelper(root);
+}
+
+private int heightHelper(BstNode node) {
+    if (node == null) {
+        return -1;
+    }
+    int leftH = heightHelper(node.getLeft());
+    int rightH = heightHelper(node.getRight());
+    return 1 + Math.max(leftH, rightH);
+}
+
+
+
+
+public int getDepth(BstNode node) {
+    return depthHelper(root, node, 0);
+}
+
+private int depthHelper(BstNode current, BstNode target, int depth) {
+    if (current == null) return -1;
+    if (current == target) return depth;
+
+    int left = depthHelper(current.getLeft(), target, depth + 1);
+    if (left != -1) return left;
+
+    return depthHelper(current.getRight(), target, depth + 1);
+}
+
+
+
+private void print(String prefix, BstNode node, boolean isLeft) {
+    if (node != null) {
+        System.out.println(prefix + (isLeft ? "|-- " : "\\-- ") + node.getData());
+        print(prefix + (isLeft ? "|   " : "    "), node.getLeft(), true);
+        print(prefix + (isLeft ? "|   " : "    "), node.getRight(), false);
+    }
+}
+
+
+
+
